@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+<div class="privacy">
+    <div class="container">
+        <h3 class="wow fadeInDown animated animated" data-wow-delay=".5s"
+            style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInDown;">Write Us</h3>
+        <form name="chngpwd" method="post">
+            {% csrf_token %}
+            <div class="col-md-12">
+                <p><b>Issue</b></p>
+                <select name="issue" class="form-control" required="">
+                    <option value="">Select Issue</option>
+                    <option value="Booking Issue">Booking Issue</option>
+                    <option value="Cancellation"> Cancellation</option>
+                    <option value="Refund">Refund</option>
+                    <option value="Other">Other</option>
+                </select>
+                <p style="margin-top: 10px"><b>Description</b></p>
+                <textarea class="form-control" name="description" required=""></textarea>
+                <p style="padding-top: 20px"><button type="submit" name="submit6"
+                        class="btn-primary btn">Submit</button></p>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

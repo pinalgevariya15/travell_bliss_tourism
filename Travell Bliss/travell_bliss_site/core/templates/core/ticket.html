@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>Travell Bliss | Ticket</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link href="{% static 'css/bootstrap.css' %}" rel='stylesheet' type='text/css' />
+    <link href="{% static 'css/style.css' %}" rel='stylesheet' type='text/css' />
+    <style>
+        .ticket-box {
+            border: 2px solid #34ad00;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            background: #fff;
+        }
+
+        .ticket-header {
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .ticket-header h2 {
+            color: #34ad00;
+        }
+
+        .ticket-details th {
+            text-align: left;
+            padding: 8px;
+            width: 30%;
+        }
+
+        .ticket-details td {
+            padding: 8px;
+        }
+
+        .print-btn {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media print {
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ticket-box">
+        <div class="ticket-header">
+            <h2>TRAVELL BLISS TOURISM</h2>
+            <h4>E-TICKET</h4>
+        </div>
+
+        <table class="table table-bordered ticket-details">
+            <tr>
+                <th>Booking ID:</th>
+                <td>#BK{{ booking.id }}</td>
+            </tr>
+            <tr>
+                <th>Customer Name:</th>
+                <td>{{ user.first_name }}</td>
+            </tr>
+            <tr>
+                <th>Customer Email:</th>
+                <td>{{ booking.user_email }}</td>
+            </tr>
+            <tr>
+                <th>Package Name:</th>
+                <td>{{ booking.package.name }}</td>
+            </tr>
+            <tr>
+                <th>Location:</th>
+                <td>{{ booking.package.location }}</td>
+            </tr>
+            <tr>
+                <th>From Date:</th>
+                <td>{{ booking.from_date }}</td>
+            </tr>
+            <tr>
+                <th>To Date:</th>
+                <td>{{ booking.to_date }}</td>
+            </tr>
+            <tr>
+                <th>Status:</th>
+                <td>Confirmed</td>
+            </tr>
+            <tr>
+                <th>Reg Date:</th>
+                <td>{{ booking.reg_date }}</td>
+            </tr>
+        </table>
+
+        <div style="text-align: center; margin-top: 20px; font-size: 0.9em; color: #777;">
+            <p>Thank you for booking with Travell Bliss Tourism. Wish you a happy journey!</p>
+        </div>
+
+        <div class="print-btn">
+            <button onclick="window.print()" class="btn btn-success">Print Ticket</button>
+            <a href="{% url 'tour_history' %}" class="btn btn-info">Back to History</a>
+        </div>
+    </div>
+</body>
+
+</html>

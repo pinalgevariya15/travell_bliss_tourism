@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+<div class="privacy">
+    <div class="container">
+        <h3 class="wow fadeInDown animated animated" data-wow-delay=".5s"
+            style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInDown;">My Profile</h3>
+        <form name="chngpwd" method="post">
+            {% csrf_token %}
+            <div class="col-md-12">
+                <p><b>Name</b> <input type="text" name="full_name" value="{{ user.first_name }}" class="form-control"
+                        id="full_name" required=""></p>
+                <p><b>Mobile Number</b> <input type="text" name="mobile_number" value="" class="form-control"
+                        id="mobile_number" placeholder="Update needed via model extension" readonly></p>
+                <p><b>Email Id</b> <input type="text" name="email" value="{{ user.email }}" class="form-control"
+                        id="email" readonly></p>
+                <p><b>Last Updation Date</b> <input type="text" name="updation_date" value="{{ user.last_login }}"
+                        class="form-control" id="updation_date" readonly></p>
+                <p style="padding-top: 20px"><button type="submit" name="submit6"
+                        class="btn-primary btn">Update</button></p>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

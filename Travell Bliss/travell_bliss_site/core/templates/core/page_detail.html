@@ -1,0 +1,29 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="banner-1">
+	<div class="container">
+		<h1 class="wow zoomIn animated animated" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: zoomIn;">Travell Bliss Tourism</h1>
+	</div>
+</div>
+<!--- /banner-1 ---->
+<!--- privacy ---->
+<div class="privacy">
+	<div class="container">
+		<h3 class="wow fadeInDown animated animated" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInDown;">
+			{% if page.type == 'aboutus' %}
+				About Us
+			{% elif page.type == 'contact' %}
+				Contact Us
+			{% else %}
+				{{ page.type|title }}
+			{% endif %}
+		</h3>
+		<div>
+			{{ page.detail|safe }}
+		</div>
+	</div>
+</div>
+<!--- /privacy ---->
+{% endblock %}

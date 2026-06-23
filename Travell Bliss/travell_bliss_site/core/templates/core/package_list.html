@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<!--- banner ---->
+<div class="banner-3">
+	<div class="container">
+		<h1 class="wow zoomIn animated animated" data-wow-delay=".5s"
+			style="visibility: visible; animation-delay: 0.5s; animation-name: zoomIn;"> Travell Bliss - Package List
+		</h1>
+	</div>
+</div>
+<!--- /banner ---->
+<!--- rooms ---->
+<div class="rooms">
+	<div class="container">
+		<div class="room-bottom">
+			<h3>Package List</h3>
+
+			{% for pkg in packages %}
+			<div class="rom-btm">
+				<div class="col-md-3 room-left wow fadeInLeft animated" data-wow-delay=".5s">
+					{% if pkg.image %}
+					<img src="{% static 'pacakgeimages/' %}{{ pkg.image }}" class="img-responsive" alt="{{ pkg.name }}">
+					{% else %}
+					<img src="{% static 'images/1.png' %}" class="img-responsive" alt="{{ pkg.name }}">
+					{% endif %}
+				</div>
+				<div class="col-md-6 room-midle wow fadeInUp animated" data-wow-delay=".5s">
+					<h4>Package Name: {{ pkg.name }}</h4>
+					<h6>Package Type : {{ pkg.package_type }}</h6>
+					<p><b>Package Location :</b> {{ pkg.location }}</p>
+					<p><b>Features</b> {{ pkg.features }}</p>
+				</div>
+				<div class="col-md-3 room-right wow fadeInRight animated" data-wow-delay=".5s">
+					<h5>₹ {{ pkg.price }}</h5>
+					<a href="{% url 'package_detail' pkg.id %}" class="view">Details</a>
+				</div>
+				<div class="clearfix"></div>
+			</div>
+			{% empty %}
+			<div class="rom-btm">
+				<div class="col-md-12">
+					<p>No packages available at the moment.</p>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+<!--- /rooms ---->
+{% endblock %}

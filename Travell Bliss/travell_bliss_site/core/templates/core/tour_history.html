@@ -1,0 +1,60 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+<div class="privacy">
+    <div class="container">
+        <h3 class="wow fadeInDown animated animated" data-wow-delay=".5s"
+            style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInDown;">My Tour History</h3>
+        <form name="chngpwd" method="post" onSubmit="return valid();">
+            <p>
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Booking Id</th>
+                        <th>Package Name</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Comment</th>
+                        <th>Status</th>
+                        <th>Reg Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>#BK{{ booking.id }}</td>
+                        <td><a href="{% url 'package_detail' booking.package.id %}">{{ booking.package.name }}</a></td>
+                        <td>{{ booking.from_date }}</td>
+                        <td>{{ booking.to_date }}</td>
+                        <td>-</td>
+                        <td>
+                            {% if booking.status == 0 %}Pending
+                            {% elif booking.status == 1 %}Confirmed
+                            <a href="{% url 'download_ticket' booking.id %}" target="_blank"
+                                style="color: #34ad00; font-weight: bold; display: block;">[View Ticket]</a>
+                            {% elif booking.status == 2 and booking.cancelled_by == 'u' %}Cancelled by you
+                            {% elif booking.status == 2 and booking.cancelled_by == 'a' %}Cancelled by admin
+                            {% endif %}
+                        </td>
+                        <td>{{ booking.reg_date }}</td>
+                        <td>
+                            {% if booking.status == 0 %}
+                            <a href="#" onclick="return confirm('Do you really want to cancel ticket')">Cancel</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" align="center">No bookings found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}

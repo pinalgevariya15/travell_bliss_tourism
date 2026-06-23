@@ -1,0 +1,12 @@
+Admin:
+Username: admin Password: adminpassword (Source: create_admin.py)
+
+Users:
+(Source: seed_data.py, default password for all is Test@123)
+
+Username (Email)	Password	Name
+test@gmail.com	Test@123	pinal patel
+final@gmail.com	Test@123	drashti
+ayu12@gmail.com	Test@123	ayushi
+pnl@gmail.com	Test@123	pinal patel
+pinal@gmail.com pinal           pinal patel

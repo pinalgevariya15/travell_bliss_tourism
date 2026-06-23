@@ -1,0 +1,57 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="banner-1 ">
+    <div class="container">
+        <h1 class="wow zoomIn animated animated" data-wow-delay=".5s"
+            style="visibility: visible; animation-delay: 0.5s; animation-name: zoomIn;">Enquiry</h1>
+    </div>
+</div>
+
+<div class="privacy">
+    <div class="container">
+        <h3 class="wow fadeInDown animated animated" data-wow-delay=".5s"
+            style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInDown;">Enquiry Form</h3>
+        <form name="enquiry" method="post">
+            {% csrf_token %}
+            {% if messages %}
+            <div class="errorWrap">
+                {% for message in messages %}
+                <strong>{{ message.tags|upper }}:</strong> {{ message }}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <p style="width: 350px;">
+                <b>Full Name</b>
+                {{ form.full_name }}
+            </p>
+
+            <p style="width: 350px;">
+                <b>Email</b>
+                {{ form.email }}
+            </p>
+
+            <p style="width: 350px;">
+                <b>Mobile No</b>
+                {{ form.mobile_number }}
+            </p>
+
+            <p style="width: 350px;">
+                <b>Subject</b>
+                {{ form.subject }}
+            </p>
+
+            <p style="width: 350px;">
+                <b>Description</b>
+                {{ form.description }}
+            </p>
+
+            <p style="width: 350px;">
+                <button type="submit" name="submit1" class="btn-primary btn">Submit</button>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}
